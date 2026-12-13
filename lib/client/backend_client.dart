@@ -5,47 +5,74 @@ class BackendClient {
 
   BackendClient({http.Client? client}) : _client = client ?? http.Client();
 
+  Uri _buildUri(
+    String host,
+    String path,
+    Map<String, String>? queryParameters,
+  ) {
+    return Uri.https(host, path, queryParameters);
+  }
+
   Future<http.Response> get(
     String host,
     String path, {
     Map<String, String>? headers,
     Map<String, String>? queryParameters,
-  }) async {
-    final Uri uri = Uri.https(host, path, queryParameters);
-    return await _client.get(uri, headers: headers);
+  }) {
+    final uri = _buildUri(host, path, queryParameters);
+
+    return _client.get(uri, headers: headers);
   }
 
   Future<http.Response> post(
-    String url, {
+    String host,
+    String path, {
     Map<String, String>? headers,
+    Map<String, String>? queryParameters,
     Object? body,
-  }) async {
-    final response = await _client.post(
-      Uri.parse(url),
-      headers: headers,
-      body: body,
-    );
-    return response;
+  }) {
+    final uri = _buildUri(host, path, queryParameters);
+
+    return _client.post(uri, headers: headers, body: body);
   }
 
   Future<http.Response> put(
-    String url, {
+    String host,
+    String path, {
     Map<String, String>? headers,
+    Map<String, String>? queryParameters,
     Object? body,
-  }) async {
-    final response = await _client.put(
-      Uri.parse(url),
-      headers: headers,
-      body: body,
-    );
-    return response;
+  }) {
+    final uri = _buildUri(host, path, queryParameters);
+
+    return _client.put(uri, headers: headers, body: body);
+  }
+
+  Future<http.Response> patch(
+    String host,
+    String path, {
+    Map<String, String>? headers,
+    Map<String, String>? queryParameters,
+    Object? body,
+  }) {
+    final uri = _buildUri(host, path, queryParameters);
+
+    return _client.patch(uri, headers: headers, body: body);
   }
 
   Future<http.Response> delete(
-    String url, {
+    String host,
+    String path, {
     Map<String, String>? headers,
-  }) async {
-    final response = await _client.delete(Uri.parse(url), headers: headers);
-    return response;
+    Map<String, String>? queryParameters,
+    Object? body,
+  }) {
+    final uri = _buildUri(host, path, queryParameters);
+
+    return _client.delete(uri, headers: headers, body: body);
+  }
+
+  void close() {
+    _client.close();
   }
 }
